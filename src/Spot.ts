@@ -84,10 +84,15 @@ export enum DismountRequirement {
  * From OpenStreetMap node or area with tag `aerialway=station`.
  * Areas are represented as a point (centroid).
  *
+ * A station is also created at the end of an operating lift that has no mapped station there but
+ * ends in a building. Its source is the lift.
+ *
  * @property {string | null} name - Name of the station, from OpenStreetMap tag `name`.
  * @property {LiftStationPosition | null} position - From OpenStreetMap tag `aerialway:station=bottom|mid|top`.
  * @property {boolean | null} entry - Whether passengers can board here. From OpenStreetMap tag `aerialway:access=entry|both|no`.
  * @property {boolean | null} exit - Whether passengers can alight here. From OpenStreetMap tag `aerialway:access=exit|both|no`.
+ * @property {string | null} operator - From OpenStreetMap tag `operator`.
+ * @property {LiftStationBuilding | null} building - The building the station is in. Null when there is none, or none is mapped.
  * @property {string} liftId - ID of the lift feature associated with this station.
  */
 export type LiftStationSpotProperties = SpotBaseProperties & {
@@ -96,7 +101,35 @@ export type LiftStationSpotProperties = SpotBaseProperties & {
   position: LiftStationPosition | null
   entry: boolean | null
   exit: boolean | null
+  operator: string | null
+  building: LiftStationBuilding | null
   liftId: string
+}
+
+/**
+ * The building a lift station is in.
+ *
+ * From the OpenStreetMap building around the station or the end of its lift, or an area tagged
+ * `aerialway=station`. Stations in the same building have the same `sources`.
+ *
+ * The text values are the OpenStreetMap tags as mapped, not validated.
+ *
+ * @property {Source[]} sources - The OpenStreetMap object of the building.
+ * @property {string | null} buildingType - From tag `building`, e.g. `yes`, `roof` (open-sided) or `transportation`. Null for an `aerialway=station` area not tagged as a building.
+ * @property {string | null} material - From tag `building:material`, e.g. `wood`.
+ * @property {string | null} colour - From tag `building:colour`: a CSS colour name or hex code.
+ * @property {string | null} roofColour - From tag `roof:colour`: a CSS colour name or hex code.
+ * @property {number | null} levels - From tag `building:levels`.
+ * @property {number} footprintInSquareMeters - Area of the building's outline.
+ */
+export type LiftStationBuilding = {
+  sources: Source[]
+  buildingType: string | null
+  material: string | null
+  colour: string | null
+  roofColour: string | null
+  levels: number | null
+  footprintInSquareMeters: number
 }
 
 /**

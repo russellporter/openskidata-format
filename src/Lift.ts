@@ -49,6 +49,9 @@ export type Access = 'private' | null
  * @property {boolean | null} bubble - Whether the lift has bubbles/covers to protect from weather. Derived from the OpenStreetMap aerialway:bubble tag.
  * @property {boolean | null} heating - Whether the lift has heated carriers/seats. Derived from the OpenStreetMap aerialway:heating tag.
  * @property {boolean | null} tunnel - Whether the lift passes through a tunnel, derived from the OpenStreetMap "tunnel" tag. True for any tunnel value (e.g. "yes", "avalanche_protector", "building_passage"), null if untagged.
+ * @property {string | null} operator - Company or organization running the lift. Derived from the OpenStreetMap operator tag.
+ * @property {string | null} colour - Colour of the lift, such as its cabins. The OpenStreetMap colour tag as mapped: a CSS colour name or hex code, not validated.
+ * @property {string | null} startDate - When the lift opened. The OpenStreetMap start_date tag as mapped, e.g. "1998", "2004-12", "~1970" or "C19".
  * @property {LiftStationSpotFeature[]} stations - Lift station spot features associated with this lift.
  * @property {SkiAreaSummaryFeature[]} skiAreas - Ski areas this lift is a part of.
  * @property {Source[]} sources - Data sources for the feature.
@@ -74,6 +77,9 @@ export type LiftProperties = {
   bubble: boolean | null
   heating: boolean | null
   tunnel: boolean | null
+  operator: string | null
+  colour: string | null
+  startDate: string | null
   stations: LiftStationSpotFeature[]
   skiAreas: SkiAreaSummaryFeature[]
   sources: Source[]
